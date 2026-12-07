@@ -633,3 +633,11 @@ button[data-testid="open-shopping-cart-button"]
 .DashboardProduct__AccountLogo {
     display:none !important;
 }
+
+/* Hide PDF Learner Transcript button in student dashboard */
+a[data-cid="BaseButton Button"][href="/transcripts/transcript.pdf"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
