@@ -85,6 +85,17 @@ async function catalogCertCorrection() {
 }
 
 /**
+Draft JavaScript for replacing Catalog Dashboard course "completed at [date]" text with "last accessed at [date]"
+
+document.querySelectorAll('.DashboardProduct__Date strong').forEach(element => {   //Find all <strong> elements in '.DashboardProduct__Date'
+    if (element.textContent.trim() === 'Completed') {                              //Target elements containing the word 'Completed'
+        element.textContent = 'Last accessed';                                     //Replace with 'Last accessed'
+    }
+});
+
+*/
+
+/**
  * Feature: Product Image Linker + Proceed Link
  * 1. Turns the product image into a link to the Canvas course
  * 2. Adds a "Click here to proceed to the course" link under #add-to-bulk-checkout-hero
