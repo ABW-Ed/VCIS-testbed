@@ -84,13 +84,6 @@ async function catalogCertCorrection() {
   return false;
 }
 
-//Replace Catalog Dashboard course "completed at [date]" text with "last accessed at [date]"
-document.querySelectorAll('.DashboardProduct__Date strong').forEach(element => {  //Find all <strong> elements in '.DashboardProduct__Date'
-    if (element.textContent.trim() === 'Completed') {  //Target elements containing the word 'Completed'
-        element.textContent = 'Last accessed';  //Replace with 'Last accessed'
-    }
-});
-
 /**
  * Feature: Product Image Linker + Proceed Link
  * 1. Turns the product image into a link to the Canvas course
@@ -316,3 +309,13 @@ if (document.readyState === "complete" ||
 } else {
   document.addEventListener("DOMContentLoaded", initCustomisations);
 }
+
+//Change Catalog Dashboard course text from "Completed [date]" to "Last accessed [date]"
+function updateCourseCompletionLabel() {  //Turn this into a function
+  document.querySelectorAll('.DashboardProduct__Date strong').forEach(element => {  //Find all <strong> elements in '.DashboardProduct__Date'
+    if (element.textContent.trim() === 'Completed') {  //Target elements containing the word 'Completed'
+        element.textContent = 'Last accessed';  //Replace with 'Last accessed'
+    }
+  });
+}
+initFeature(updateCourseCompletionLabel);  //Initialise feature
